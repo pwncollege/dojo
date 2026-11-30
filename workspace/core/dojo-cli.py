@@ -322,6 +322,15 @@ def next_challenge(args: argparse.Namespace):
     if not dojo or not module or not challenge:
         sys.exit("No active challenge found")
 
+    response = requests.get(
+        f"{DOJO_API}/dojos/{dojo}/modules/",
+        headers = HEADERS,
+        timeout = 5,
+    )
+    if not response.ok or not response.json().get("success", False):
+        sys.exit(f"Unable to get modules for dojo {dojo}.")
+
+
 
 def main():
     parser = argparse.ArgumentParser(
