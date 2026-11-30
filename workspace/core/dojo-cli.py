@@ -330,7 +330,10 @@ def next_challenge(args: argparse.Namespace):
     if not response.ok or not response.json().get("success", False):
         sys.exit(f"Unable to get modules for dojo {dojo}.")
 
-
+    modules = response.json().get("modules", [])
+    target_module = next((m for m in modules if m.get("id") == module), None)
+    if not target_module:
+        sys.exit(f"Dojo {dojo} does not have a module {module}.")
 
 def main():
     parser = argparse.ArgumentParser(
