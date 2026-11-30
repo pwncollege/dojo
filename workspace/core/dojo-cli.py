@@ -336,7 +336,10 @@ def next_challenge(args: argparse.Namespace):
         sys.exit(f"Dojo {dojo} does not have a module {module}.")
 
     challenges = [c["id"] for c in target_module.get("challenges", [])]
-    index = challenges.index(challenge)
+    try:
+        index = challenges.index(challenge)
+    except ValueError:
+        sys.exit(f"Current challenge '{challenge}' not found in module '{module}'.")
 
     if (index + 1) >= len(challenges):
         print("You have reached the end of this module!")
