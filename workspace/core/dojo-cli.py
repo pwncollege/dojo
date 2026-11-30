@@ -493,6 +493,8 @@ def main():
         return start(args)
     if args.command.lower() == "list":
         return list(args)
+    if args.command.lower() == "next":
+        return next_challenge(args)
     else:
         parser.print_help()
         sys.exit(1)
