@@ -456,6 +456,23 @@ def main():
         aliases=["browse"],
         help="Browse and start challenges interactively."
     )
+    next_parser = subparsers.add_parser(
+        name="next",
+        help="Start the next challenge in the current module. Uses the current mode by default."
+    )
+    next_parser.add_argument(
+        "--privileged",
+        "--practice",
+        "-P",
+        action="store_true",
+        help="Start next challenge in privileged mode."
+    )
+    next_parser.add_argument(
+        "--normal",
+        "-N",
+        action="store_true",
+        help="Start next challenge in normal mode."
+    )
     args = parser.parse_args()
     if not args.command:
         parser.print_help()
