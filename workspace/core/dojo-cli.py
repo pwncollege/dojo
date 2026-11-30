@@ -311,6 +311,18 @@ def list(args: argparse.Namespace):
     else:
         sys.exit("Dojo path must match one of \"/\", \"/<dojo>\", or \"/<dojo>/<module>\".")
 
+def next_challenge(args: argparse.Namespace):
+    """
+    Goes to the next challenge in the module.
+    """
+    current = get_current_challenge()
+    dojo = current.get("dojo")
+    module = current.get("module")
+    challenge = current.get("challenge")
+    if not dojo or not module or not challenge:
+        sys.exit("No active challenge found")
+
+
 def main():
     parser = argparse.ArgumentParser(
         prog="dojo",
