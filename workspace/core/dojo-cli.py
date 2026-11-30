@@ -345,7 +345,15 @@ def next_challenge(args: argparse.Namespace):
         print("You have reached the end of this module!")
         sys.exit(0)
 
-    start_challenge(dojo, module, challenges[index + 1])
+    if getattr(args, "privileged", False):
+        privileged = True
+    elif getattr(args, "normal", False):
+        privileged = False
+    else:
+        privileged = bool(current.get("practice", False))
+
+    start_challenge(dojo, module, challenges[index + 1], privileged)
+
 
 def main():
     parser = argparse.ArgumentParser(
