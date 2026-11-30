@@ -345,6 +345,8 @@ def next_challenge(args: argparse.Namespace):
         print("You have reached the end of this module!")
         sys.exit(0)
 
+    start_challenge(dojo, module, challenges[index + 1])
+
 def main():
     parser = argparse.ArgumentParser(
         prog="dojo",
