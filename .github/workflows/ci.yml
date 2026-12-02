@@ -137,6 +137,14 @@ jobs:
           sudo rm -rf /var/lib/docker
           sudo mkdir -p /mnt/docker
           sudo ln -s /mnt/docker /var/lib/docker
+          # The AWS VPC resolver overlaps the Dojo workspace network.
+          if [[ "$(cloud-init query v1.cloud_name 2>/dev/null)" == "aws" ]] &&
+             grep -Eq '^nameserver[[:space:]]+10\.0\.0\.2([[:space:]]|$)' /run/systemd/resolve/resolv.conf; then
+            echo "Using the AWS link-local DNS resolver in Docker"
+            sudo touch /etc/docker/daemon.json
+            docker_config=$(sudo jq -s '.[0] // {} | .dns = ["169.254.169.253"]' /etc/docker/daemon.json)
+            printf '%s\n' "$docker_config" | sudo tee /etc/docker/daemon.json > /dev/null
+          fi
           sudo systemctl start docker
 
       - uses: docker/setup-buildx-action@v3
