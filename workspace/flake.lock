@@ -16,6 +16,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-26_11": {
+      "locked": {
+        "lastModified": 1796139978,
+        "narHash": "sha256-slHvmquGTF+LbGYWzejKYQ628BV0k1V4b/zvswbmCh8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "6e56c295e3ce640778330db6a4c6e6ed27f2166c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "release-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-pr-angr": {
       "locked": {
         "lastModified": 1787334783,
@@ -108,6 +124,7 @@
     "root": {
       "inputs": {
         "nixpkgs": "nixpkgs",
+        "nixpkgs-26_11": "nixpkgs-26_11",
         "nixpkgs-pr-angr": "nixpkgs-pr-angr",
         "pwndbg": "pwndbg"
       }

@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-26_11.url = "github:NixOS/nixpkgs/release-26.11";
     nixpkgs-pr-angr.url = "github:NixOS/nixpkgs/pull/554851/head";
     pwndbg = {
       url = "github:pwndbg/pwndbg";
@@ -14,6 +15,7 @@
     {
       self,
       nixpkgs,
+      nixpkgs-26_11,
       nixpkgs-pr-angr,
       pwndbg,
     }:
@@ -28,6 +30,7 @@
 
             workspace-overlays = import ./overlays {
               inherit
+                nixpkgs-26_11
                 nixpkgs-pr-angr
                 pwndbg
                 system
