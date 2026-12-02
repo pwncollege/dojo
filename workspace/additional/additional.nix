@@ -6,6 +6,10 @@ let
   devdocs = import ./devdocs { inherit pkgs; };
   ghidra = import ./ghidra.nix { inherit pkgs; };
   ida-free = import ./ida-free.nix { inherit pkgs; };
+  kuna-web = pkgs.runCommand "kuna-web-assets" { } ''
+    mkdir -p "$out/share/kuna"
+    ln -s ${pkgs.kuna.web} "$out/share/kuna/web"
+  '';
   llm-tools = import ./llm-tools.nix { inherit pkgs; };
   wireshark = import ./wireshark.nix { inherit pkgs; };
 
@@ -128,6 +132,8 @@ let
       file
       ghidra
       ida-free
+      kuna
+      kuna-web
       radare2
     ];
 
