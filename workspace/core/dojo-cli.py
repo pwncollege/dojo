@@ -311,6 +311,50 @@ def list(args: argparse.Namespace):
     else:
         sys.exit("Dojo path must match one of \"/\", \"/<dojo>\", or \"/<dojo>/<module>\".")
 
+def next_challenge(args: argparse.Namespace):
+    """
+    Goes to the next challenge in the module.
+    """
+    current = get_current_challenge()
+    dojo = current.get("dojo")
+    module = current.get("module")
+    challenge = current.get("challenge")
+    if not dojo or not module or not challenge:
+        sys.exit("No active challenge found")
+
+    response = requests.get(
+        f"{DOJO_API}/dojos/{dojo}/modules/",
+        headers = HEADERS,
+        timeout = 5,
+    )
+    if not response.ok or not response.json().get("success", False):
+        sys.exit(f"Unable to get modules for dojo {dojo}.")
+
+    modules = response.json().get("modules", [])
+    target_module = next((m for m in modules if m.get("id") == module), None)
+    if not target_module:
+        sys.exit(f"Dojo {dojo} does not have a module {module}.")
+
+    challenges = [c["id"] for c in target_module.get("challenges", [])]
+    try:
+        index = challenges.index(challenge)
+    except ValueError:
+        sys.exit(f"Current challenge '{challenge}' not found in module '{module}'.")
+
+    if (index + 1) >= len(challenges):
+        print("You have reached the end of this module!")
+        sys.exit(0)
+
+    if getattr(args, "privileged", False):
+        privileged = True
+    elif getattr(args, "normal", False):
+        privileged = False
+    else:
+        privileged = bool(current.get("practice", False))
+
+    start_challenge(dojo, module, challenges[index + 1], privileged)
+
+
 def main():
     parser = argparse.ArgumentParser(
         prog="dojo",
@@ -412,6 +456,23 @@ def main():
         aliases=["browse"],
         help="Browse and start challenges interactively."
     )
+    next_parser = subparsers.add_parser(
+        name="next",
+        help="Start the next challenge in the current module. Uses the current mode by default."
+    )
+    next_parser.add_argument(
+        "--privileged",
+        "--practice",
+        "-P",
+        action="store_true",
+        help="Start next challenge in privileged mode."
+    )
+    next_parser.add_argument(
+        "--normal",
+        "-N",
+        action="store_true",
+        help="Start next challenge in normal mode."
+    )
     args = parser.parse_args()
     if not args.command:
         parser.print_help()
@@ -432,6 +493,8 @@ def main():
         return start(args)
     if args.command.lower() == "list":
         return list(args)
+    if args.command.lower() == "next":
+        return next_challenge(args)
     else:
         parser.print_help()
         sys.exit(1)
