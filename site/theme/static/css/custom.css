@@ -478,6 +478,11 @@ p[data-hide="true"] {
     border-bottom-right-radius: 8px;
 }
 
+.challenge-description img {
+    max-width: 100%;
+    height: auto;
+}
+
 .accordion-item-name {
     margin: 0px;
     padding: 0px !important;
