@@ -20,8 +20,9 @@ case "$ACTION" in
             wg genkey | tee /data/wireguard/privatekey | wg pubkey > /data/wireguard/publickey
         fi
 
-        touch /data/wireguard/wg0.conf
-        chmod 600 /data/wireguard/wg0.conf
+        wg_config=/etc/wireguard/wg0.conf
+        install -d -m 700 /etc/wireguard || exit 1
+        install -m 600 /dev/null "$wg_config" || exit 1
 
         private_key=$(cat /data/wireguard/privatekey)
         node_ip="192.168.42.$((WORKSPACE_NODE + 1))"
@@ -31,7 +32,7 @@ case "$ACTION" in
             "[Interface]" \
             "PrivateKey = $private_key" \
             "Address = $node_ip/24" \
-            "ListenPort = 51820" > /data/wireguard/wg0.conf
+            "ListenPort = 51820" > "$wg_config"
 
             if [ ! -f /data/workspace_nodes.json ]; then
                 echo '{}' > /data/workspace_nodes.json
@@ -45,7 +46,7 @@ case "$ACTION" in
                 "" \
                 "[Peer]" \
                 "PublicKey = $node_key" \
-                "AllowedIPs = $node_ip/32, $node_subnet" >> /data/wireguard/wg0.conf
+                "AllowedIPs = $node_ip/32, $node_subnet" >> "$wg_config"
             done
 
         else
@@ -58,14 +59,14 @@ case "$ACTION" in
             "PublicKey = $WORKSPACE_KEY" \
             "Endpoint = $DOJO_HOST:51820" \
             "AllowedIPs = 192.168.42.1/32, 10.0.0.0/12" \
-            "PersistentKeepalive = 25" > /data/wireguard/wg0.conf
+            "PersistentKeepalive = 25" > "$wg_config"
 
             jq '.hosts |= (. + ["tcp://'$node_ip':2375"] | unique)' /etc/docker/daemon.json > /etc/docker/daemon.json.tmp
             mv /etc/docker/daemon.json.tmp /etc/docker/daemon.json
         fi
 
-        wg-quick down /data/wireguard/wg0.conf || true
-        wg-quick up /data/wireguard/wg0.conf
+        wg-quick down wg0 || true
+        wg-quick up wg0
         ;;
 
     # HELP: show: show dojo node information

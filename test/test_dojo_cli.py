@@ -589,10 +589,10 @@ def test_node_refresh_is_stable_and_configures_main_interface():
         "`dojo node refresh` rotated the wireguard public key"
     assert dojo_run("cat", "/data/wireguard/privatekey").stdout == private_key, \
         "`dojo node refresh` rotated the wireguard private key"
-    assert dojo_run("stat", "-c", "%a", "/data/wireguard/wg0.conf").stdout.strip() == "600", \
+    assert dojo_run("stat", "-c", "%a", "/etc/wireguard/wg0.conf").stdout.strip() == "600", \
         "wg0.conf must not be world readable"
 
-    config = dojo_run("cat", "/data/wireguard/wg0.conf").stdout
+    config = dojo_run("cat", "/etc/wireguard/wg0.conf").stdout
     assert "Address = 192.168.42.1/24" in config, config
     assert "ListenPort = 51820" in config, config
     assert "[Peer]" not in config, "a single-node dojo must not have wireguard peers"
@@ -615,7 +615,7 @@ def test_node_add_and_del_manage_wireguard_peers():
         dojo_run("dojo", "node", "add", "5", node_key)
         registered = json.loads(dojo_run("cat", "/data/workspace_nodes.json").stdout)
         assert registered.get("5") == node_key, registered
-        config = dojo_run("cat", "/data/wireguard/wg0.conf").stdout
+        config = dojo_run("cat", "/etc/wireguard/wg0.conf").stdout
         assert f"PublicKey = {node_key}" in config, config
         assert "AllowedIPs = 192.168.42.6/32, 10.80.0.0/12" in config, config
         assert node_key in dojo_run("wg", "show", "wg0").stdout, "peer was not applied to the live interface"
@@ -624,7 +624,7 @@ def test_node_add_and_del_manage_wireguard_peers():
         dojo_run("sh", "-c", "cat > /data/workspace_nodes.json", input=nodes)
 
     assert "5" not in json.loads(dojo_run("cat", "/data/workspace_nodes.json").stdout)
-    assert node_key not in dojo_run("cat", "/data/wireguard/wg0.conf").stdout, "peer survived `dojo node del`"
+    assert node_key not in dojo_run("cat", "/etc/wireguard/wg0.conf").stdout, "peer survived `dojo node del`"
     assert node_key not in dojo_run("wg", "show", "wg0").stdout, "peer survived on the live interface"
 
 
