@@ -48,6 +48,11 @@ main {
     color: inherit;
 }
 
+.custom-select option {
+    color: #212529;
+    background-color: #fff;
+}
+
 .table thead td {
     border-top: none;
 }
