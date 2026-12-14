@@ -153,7 +153,7 @@ The docker-compose.yml defines these services:
 
 To add a new configuration entry:
 1. Add default in `dojo/dojo-init`
-2. Propagate to containers in `docker-compose.sh`
+2. Propagate to containers in `docker-compose.yml`
 3. Load as global in `site/dojo/config.py`
 4. Import where needed
 
