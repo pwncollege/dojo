@@ -207,6 +207,6 @@ The challenge owns everything else subject to the following constraints/understa
 - DOJO will control `/etc/passwd` and `/etc/group` for the `hacker` (UID 1000) and `root` (UID 0) users, with permissions `root:root 0644`.
 - `/bin/sh` must be POSIX compliant; DOJO will symlink `/bin/sh` to `/run/dojo/bin/sh` if it does not exist.
 - `/usr/bin/env` must be POSIX compliant; DOJO will symlink `/usr/bin/env` to `/run/dojo/bin/env` if it does not exist.
-- Various configuration files may be automatically utilized by the DOJO; for example, `/run/dojo/bin/bash`, the user's default shell, will try to to use `/etc/bashrc`[^1], `/etc/inputrc`, and `/etc/nsswitch.conf`.
+- Various configuration files may be automatically utilized by the DOJO; for example, `/run/dojo/bin/bash`, the user's default shell, will try to use `/etc/bashrc`[^1], `/etc/inputrc`, and `/etc/nsswitch.conf`.
 
-[^1]: This is *different* than `ubuntu:24.04`'s use of `/etc/bash.basrch`
+[^1]: This is *different* than `ubuntu:24.04`'s use of `/etc/bash.bashrc`

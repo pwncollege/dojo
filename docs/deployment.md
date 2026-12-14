@@ -62,9 +62,9 @@ In order to change where the host is serving from, you can modify `DOJO_HOST`; f
 In order for this to work correctly, you must correctly point the domain at the server's IP via DNS.
 
 By default, the `WORKSPACE_HOST` where all workspace content is served from is set to `workspace.$DOJO_HOST`.
-If you would like to change where workspaces are served from you can modify `WORKSPACE_HOST`; for example: `-e WORSKPACE_HOST=helloworskpace.example.com`.
+If you would like to change where workspaces are served from you can modify `WORKSPACE_HOST`; for example: `-e WORKSPACE_HOST=helloworkspace.example.com`.
 
-More of these configuration options (and defaults) can be found in [./dojo/dojo-init](./dojo/dojo-init).
+More of these configuration options (and defaults) can be found in [./dojo/dojo-init](../dojo/dojo-init).
 
 ## Updating
 
