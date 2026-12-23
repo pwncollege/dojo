@@ -36,7 +36,7 @@
         {% endif %}
     {% endif %}
     {% if data.dojo_id and data.module_id and data.challenge_id %}
-        <a href="/{{ data.dojo_id }}/{{ data.module_id }}#{{ data.challenge_id }}"><strong>{{ data.challenge_name }}</strong></a>
+        <a href="/{{ data.dojo_id }}/{{ data.module_id }}/{{ data.challenge_id }}"><strong>{{ data.challenge_name }}</strong></a>
     {% else %}
         <strong>{{ data.challenge_name }}</strong>
     {% endif %}

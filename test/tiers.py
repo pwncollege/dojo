@@ -17,6 +17,7 @@ TEST_FILE_TIERS = {
     "test_dojos.py": "semantic",
     "test_edit_links.py": "semantic",
     "test_error_handler.py": "integration",
+    "test_feed_page.py": "unit",
     "test_feed_search.py": "semantic",
     "test_frontend_semantics.py": "semantic",
     "test_hidden_profile.py": "semantic",
